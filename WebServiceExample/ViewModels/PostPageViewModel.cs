@@ -74,14 +74,16 @@ public class PostPageViewModel : BaseViewModel
 
         if (!int.TryParse(PostId, out int id) || id <= 0)
         {
-            ErrorMessage = " נא להזין מספר מזהה הגדול מאפס";
+            ErrorMessage = $"קלט לא תקין. הערך הוא: '{PostId}'";
             return;
         }
 
+        ErrorMessage = $"שולף פוסט מספר {id}...";
         ServiceResponse<Post> response = await _service.GetPostsByIdAsync(id);
 
         if (response.IsSuccess && response.Data != null)
         {
+            ErrorMessage = string.Empty;
             CurrentPost = response.Data;
             HasResult = true;
         }
