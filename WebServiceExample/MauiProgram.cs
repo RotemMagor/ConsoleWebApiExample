@@ -1,37 +1,35 @@
 ﻿using Microsoft.Extensions.Logging;
+using WebServiceExample.Views;
+using WebServiceExample.Services;
 
-namespace WebServiceExample
+namespace WebServiceExample;
+
+public static class MauiProgram
 {
-    public static class MauiProgram
+    public static MauiApp CreateMauiApp()
     {
-        public static MauiApp CreateMauiApp()
-        {
-            var builder = MauiApp.CreateBuilder();
-            builder
-                .UseMauiApp<App>()
-                .ConfigureFonts(fonts =>
-                {
-                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                    fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-                });
-            builder.RegisterServices().RegisterViewModels();
+        var builder = MauiApp.CreateBuilder();
+        builder
+            .UseMauiApp<App>()
+            .Service() // <-- כאן אנחנו קוראים לפונקציה שלך
+            .ConfigureFonts(fonts =>
+            {
+                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+            });
+
 #if DEBUG
-            builder.Logging.AddDebug();
+        builder.Logging.AddDebug();
 #endif
 
-            return builder.Build();
-        }
-        public static MauiAppBuilder RegisterServices(this MauiAppBuilder builder)
-        {
-            // Register your services here
-            builder.Services.AddSingleton<Services.Service>();
-            return builder;
-        }
-        public static MauiAppBuilder RegisterViewModels(this MauiAppBuilder builder)
-        {
-            // Register your view models here
-            builder.Services.AddSingleton<ViewModels.TodosPageViewModel>();
-            return builder;
-        }
+        return builder.Build();
+    }
+    public static MauiAppBuilder Service(this MauiAppBuilder builder)
+    {
+        builder.Services.AddSingleton<ViewModels.TodosPageViewModel>();
+        builder.Services.AddTransient<ViewModels.PostPageViewModel>();
+        builder.Services.AddSingleton<Services.Service>();
+        builder.Services.AddTransient<Views.PostPage>();
+        return builder;
     }
 }

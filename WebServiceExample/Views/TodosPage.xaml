@@ -1,9 +1,3 @@
-<?xml version="1.0" encoding="utf-8" ?>
-    <!-- הוספת הפניות 
-    xmlns:vm="clr-namespace:WebServiceExample.ViewModels"
-x:DataType="vm:TodosPageViewModel"
-xmlns:models="clr-namespace:WebServiceExample.Models"
-    -->
 
    
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -12,10 +6,15 @@ xmlns:models="clr-namespace:WebServiceExample.Models"
              x:DataType="vm:TodosPageViewModel"
              xmlns:models="clr-namespace:WebServiceExample.Models"
              x:Class="WebServiceExample.Views.TodosPage"
-             Title="TodosPage">
+             Title="Todos Page"
+             FlowDirection="RightToLeft">
     <Grid>
     <VerticalStackLayout Padding="14">
-        <!-- כפתור טעינה -->
+            <Label Text="הזן מזהה  (ID):" FontSize="16" FontAttributes="Bold" />
+
+            <Entry Placeholder="הזן כאן"
+               Text="{Binding TodoIdInput}" />
+            <!-- כפתור טעינה -->
         <Button WidthRequest="150" Text="טען משימות" Command="{Binding LoadTodosCommand }" CornerRadius="18" />
         <!-- רשימת משימות -->
             <CollectionView HorizontalOptions="Center" ItemsSource="{Binding Todos}">
@@ -23,7 +22,10 @@ xmlns:models="clr-namespace:WebServiceExample.Models"
                     <VerticalStackLayout HorizontalOptions="Center" HeightRequest="200"
                         
                         VerticalOptions="Center">
-                        <Label Text="אין משימות להצגה" FontSize="20" />
+                        <Label Text="אין משימות להצגה" FontSize="20"
+                               TextColor="Red"
+                               FontAttributes="Bold"/>
+                        
                     </VerticalStackLayout>
                 </CollectionView.EmptyView>
                 <CollectionView.ItemTemplate>
@@ -32,6 +34,7 @@ xmlns:models="clr-namespace:WebServiceExample.Models"
                             <Label Text="{Binding Id}" FontSize="20" />
                             <Label Grid.Column="1" Text="{Binding TitleTodo}" FontSize="20" />
                             <Label Grid.Column="2" Text="{Binding UserId}" FontSize="20" />
+                            
                         </Grid>
 
                     </DataTemplate>

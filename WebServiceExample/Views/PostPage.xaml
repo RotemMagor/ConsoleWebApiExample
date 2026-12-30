@@ -1,0 +1,43 @@
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WebServiceExample.Views.PostPage"
+             Title="פרטי פוסט"
+             FlowDirection="RightToLeft">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="חיפוש פוסט לפי מזהה"
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Entry Placeholder="הזן מספר מזהה"
+               Keyboard="Numeric"
+               Text="{Binding PostId}" />
+
+        <Button Text="הצג נתונים"
+                Command="{Binding GetPostCommand}" />
+
+        <!-- הודעת שגיאה -->
+        <Label Text="{Binding ErrorMessage}"
+               TextColor="Red"
+               FontAttributes="Bold"
+               IsVisible="{Binding HasError}" />
+
+        <!-- הצגת התוצאה -->
+        <Border Padding="15"
+                Stroke="Black"
+                StrokeThickness="1"
+                IsVisible="{Binding HasResult}">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="{Binding CurrentPost.Id, StringFormat='מזהה פוסט: {0}'}"
+                       FontAttributes="Bold" />
+                <Label Text="{Binding CurrentPost.UserId, StringFormat='מזהה משתמש: {0}'}" />
+                <Label Text="{Binding CurrentPost.Title, StringFormat='כותרת: {0}'}"
+                       FontSize="16"
+                       FontAttributes="Bold" />
+                <Label Text="{Binding CurrentPost.Body, StringFormat='תוכן: {0}'}" />
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+</ContentPage>

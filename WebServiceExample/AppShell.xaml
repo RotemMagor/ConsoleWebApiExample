@@ -8,8 +8,8 @@
     Title="WebServiceExample">
 
     <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate views:TodosPage}"
-        Route="MainPage" />
-
+ Title="פרטי פוסט"
+ ContentTemplate="{DataTemplate views:PostPage}"
+ Route="PostPage">
+    </ShellContent>
 </Shell>

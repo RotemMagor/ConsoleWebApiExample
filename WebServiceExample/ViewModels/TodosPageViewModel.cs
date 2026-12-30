@@ -15,6 +15,8 @@ namespace WebServiceExample.ViewModels
         public ICommand LoadTodosCommand { get; private set; }
 
         private Service dataService;
+        public string todoIdInput = string.Empty;
+        public string errorMessage = string.Empty;
 
         public TodosPageViewModel(Service service)
         {
